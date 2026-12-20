@@ -10,7 +10,9 @@
   --focus: #0c4e8a;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -145,6 +147,7 @@ nav.primary-nav a:focus-visible {
   cursor: pointer;
   border: none;
   font-size: 15px;
+  line-height: 1.2;
 }
 
 .btn:hover {
@@ -176,11 +179,15 @@ nav.primary-nav a:focus-visible {
   white-space: nowrap;
 }
 
-.wa-icon {
+.wa-icon,
+.wa-btn img {
   width: 20px;
   height: 20px;
+  max-width: 20px;
+  max-height: 20px;
   object-fit: contain;
   display: block;
+  flex-shrink: 0;
 }
 
 .menu-toggle {
@@ -351,6 +358,11 @@ section {
   color: var(--muted);
 }
 
+.fact strong {
+  text-align: left;
+  color: var(--ink);
+}
+
 .services {
   background: #ffffff;
   border-block: 1px solid var(--line);
@@ -384,64 +396,6 @@ section {
   color: var(--muted);
   margin: 0;
   font-size: 15px;
-}
-
-.lessons-section {
-  background: #e5f1fb;
-}
-
-.lessons-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
-
-.lesson-card {
-  background: #ffffff;
-  border: 1px solid #c6def2;
-  border-radius: 14px;
-  padding: 24px;
-  box-shadow: 0 4px 14px rgba(21, 88, 158, 0.05);
-}
-
-.lesson-card h3 {
-  color: var(--p);
-  margin: 0 0 6px;
-}
-
-.lesson-meta {
-  color: #8c6213;
-  font-weight: bold;
-  margin: 0 0 12px;
-  font-size: 14px;
-}
-
-.lesson-list {
-  margin: 0;
-  padding-right: 18px;
-}
-
-.lesson-list li {
-  margin-bottom: 6px;
-  color: var(--ink);
-}
-
-.updates-box {
-  margin-top: 20px;
-  background: #ffffff;
-  border-right: 4px solid var(--g);
-  border-radius: 10px;
-  padding: 18px 22px;
-}
-
-.updates-box h3 {
-  color: var(--p);
-  margin: 0 0 6px;
-}
-
-.updates-box p {
-  margin: 0;
-  color: var(--muted);
 }
 
 .gallery-grid {
@@ -488,7 +442,7 @@ section {
   max-width: 1060px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 28px;
   align-items: start;
 }
@@ -499,6 +453,7 @@ section {
   border-radius: 16px;
   padding: 26px;
   box-shadow: 0 4px 16px rgba(21, 88, 158, 0.06);
+  min-width: 0;
 }
 
 .prayer-title {
@@ -534,15 +489,16 @@ section {
 .prayer-name {
   color: var(--p);
   font-weight: bold;
-  font-size: 17px;
+  font-size: 16.5px;
   text-align: right;
-  width: 45%;
+  width: 38%;
+  white-space: nowrap;
 }
 
 .prayer-time {
   color: var(--ink);
   font-weight: bold;
-  font-size: 17px;
+  font-size: 16.5px;
   text-align: left;
 }
 
@@ -552,6 +508,25 @@ section {
   color: var(--muted);
   font-weight: normal;
   margin-top: 2px;
+}
+
+.updates-box {
+  max-width: 1060px;
+  margin: 24px auto 0;
+  background: #ffffff;
+  border-right: 4px solid var(--g);
+  border-radius: 10px;
+  padding: 18px 22px;
+}
+
+.updates-box h3 {
+  color: var(--p);
+  margin: 0 0 6px;
+}
+
+.updates-box p {
+  margin: 0;
+  color: var(--muted);
 }
 
 .donate {
@@ -564,7 +539,7 @@ section {
   border-radius: 15px;
   padding: 30px;
   display: grid;
-  grid-template-columns: 1fr 250px;
+  grid-template-columns: minmax(0, 1fr) 250px;
   gap: 25px;
   align-items: center;
 }
@@ -641,7 +616,7 @@ section {
 
 .form-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -649,6 +624,7 @@ section {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-width: 0;
 }
 
 .field-full {
@@ -664,6 +640,7 @@ section {
 .field input,
 .field select,
 .field textarea {
+  width: 100%;
   border: 1px solid #bdd4ea;
   border-radius: 8px;
   padding: 10px 12px;
@@ -687,7 +664,7 @@ section {
 
 .contact-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
 
@@ -696,6 +673,7 @@ section {
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 18px;
+  min-width: 0;
 }
 
 .contact-with-wa {
@@ -722,21 +700,16 @@ section {
 .wa-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   background: #e9f9ef;
   border: 1px solid #9be2b5;
   color: #14532d !important;
-  padding: 8px 14px;
+  padding: 7px 12px;
   border-radius: 9px;
-  font-size: 14px !important;
+  font-size: 13.5px !important;
   font-weight: bold;
   white-space: nowrap;
-}
-
-.wa-btn img {
-  width: 22px;
-  height: 22px;
-  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .address-card {
@@ -814,8 +787,7 @@ footer {
 }
 
 @media (max-width: 860px) {
-  .prayer-container,
-  .lessons-grid {
+  .prayer-container {
     grid-template-columns: 1fr;
   }
 }
