@@ -352,4 +352,378 @@ section {
   border: 0;
 }
 
-.fact
+.fact span {
+  color: var(--muted);
+}
+
+.fact strong {
+  text-align: left;
+  color: var(--ink);
+}
+
+.services {
+  background: #ffffff;
+  border-block: 1px solid var(--line);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.card {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.card .symbol {
+  color: #9b7019;
+  font-size: 25px;
+  line-height: 1.2;
+}
+
+.card h3 {
+  color: var(--p);
+  margin: 4px 0;
+}
+
+.card p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 15px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.photo {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 0;
+}
+
+.photo img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+}
+
+.photo figcaption {
+  padding: 14px 18px;
+}
+
+.photo strong {
+  color: var(--p);
+  display: block;
+}
+
+.photo small {
+  display: block;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.prayers-section {
+  background: #e5f1fb;
+}
+
+.prayer-container {
+  max-width: 1060px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.prayer-card {
+  background: #ffffff;
+  border: 2px solid var(--g);
+  border-radius: 16px;
+  padding: 26px;
+  box-shadow: 0 4px 16px rgba(21, 88, 158, 0.06);
+}
+
+.prayer-title {
+  background: var(--p);
+  color: #ffffff;
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  padding: 10px;
+  border-radius: 10px;
+  margin: 0 0 20px;
+}
+
+.prayer-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.prayer-table tr {
+  border-bottom: 1px dashed #d4e4f2;
+}
+
+.prayer-table tr:last-child {
+  border-bottom: 0;
+}
+
+.prayer-table th,
+.prayer-table td {
+  padding: 11px 6px;
+  vertical-align: top;
+}
+
+.prayer-name {
+  color: var(--p);
+  font-weight: bold;
+  font-size: 17px;
+  text-align: right;
+  width: 45%;
+}
+
+.prayer-time {
+  color: var(--ink);
+  font-weight: bold;
+  font-size: 17px;
+  text-align: left;
+}
+
+.prayer-note {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: normal;
+  margin-top: 2px;
+}
+
+.donate {
+  background: #e5f1fb;
+}
+
+.donate-box {
+  background: #ffffff;
+  border: 1px solid #c6def2;
+  border-radius: 15px;
+  padding: 30px;
+  display: grid;
+  grid-template-columns: 1fr 250px;
+  gap: 25px;
+  align-items: center;
+}
+
+.donate-box h2 {
+  color: var(--p);
+  margin: 0 0 8px;
+}
+
+.donate-box p {
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+
+.qr-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+
+.qr {
+  width: 100%;
+  max-width: 240px;
+  border: 8px solid #ffffff;
+  box-shadow: 0 2px 10px rgba(15, 55, 95, 0.1);
+  border-radius: 8px;
+  display: block;
+}
+
+.qr-caption {
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.contact {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.contact span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.contact strong,
+.contact a {
+  color: var(--p);
+  font-size: 17px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.contact a:hover,
+.contact a:focus-visible {
+  text-decoration: underline;
+}
+
+.address-card {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.address-info span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.address-info strong {
+  color: var(--p);
+  font-size: 18px;
+  display: block;
+}
+
+.waze-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: #eaf6fd;
+  border: 1px solid #bce2f7;
+  border-radius: 10px;
+  padding: 10px 16px;
+  text-decoration: none;
+}
+
+.waze-box:hover,
+.waze-box:focus-visible {
+  background: #dcf0fc;
+  border-color: #7cc5ee;
+}
+
+.waze-box span {
+  color: var(--p);
+  font-weight: bold;
+  font-size: 16px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.waze-box img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  display: block;
+}
+
+footer {
+  background: #ffffff;
+  border-top: 1px solid var(--line);
+  padding: 22px 0;
+  margin-top: 20px;
+}
+
+.foot {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.foot-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+  nav.primary-nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 860px) {
+  .prayer-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero-grid,
+  .about-grid,
+  .donate-box {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-grid {
+    padding: 38px 0;
+  }
+
+  .hero-logo img {
+    max-height: 220px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .photo img {
+    height: 230px;
+  }
+
+  .brand img {
+    width: 52px;
+    height: 52px;
+  }
+
+  .brand strong {
+    font-size: 16px;
+  }
+
+  .brand small {
+    font-size: 11px;
+  }
+
+  .fact {
+    flex-wrap: wrap;
+  }
+
+  .qr {
+    max-width: 200px;
+  }
+}
