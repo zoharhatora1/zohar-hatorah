@@ -163,10 +163,10 @@ nav.primary-nav a:focus-visible {
 }
 
 .btn-light {
-  background: rgba(14, 52, 92, 0.48);
-  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.6);
   color: #ffffff;
-  backdrop-filter: blur(2px);
+  backdrop-filter: blur(4px);
 }
 
 .btn-sm {
@@ -223,30 +223,27 @@ nav.primary-nav a:focus-visible {
   background: var(--cream);
 }
 
-/* רקע שמיים ועננים נעים ב-Hero */
 .hero {
   position: relative;
-  overflow: hidden;
-  background: linear-gradient(180deg, #4aa3e8 0%, #8ccdf3 60%, #d4effc 100%);
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.25) 0%, transparent 25%),
+    radial-gradient(circle at 75% 20%, rgba(255,255,255,0.3) 0%, transparent 30%),
+    radial-gradient(circle at 45% 75%, rgba(255,255,255,0.2) 0%, transparent 35%),
+    linear-gradient(135deg, #0f5298 0%, #1c72cb 35%, #59a6eb 75%, #8fc7f8 100%);
   color: #ffffff;
+  overflow: hidden;
 }
 
-.hero-sky-canvas {
+.hero::before {
+  content: "";
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
+  background-image:
+    radial-gradient(ellipse at 15% 40%, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.15) 30%, transparent 60%),
+    radial-gradient(ellipse at 50% 25%, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.1) 35%, transparent 65%),
+    radial-gradient(ellipse at 85% 60%, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.12) 25%, transparent 60%);
+  opacity: 0.9;
   pointer-events: none;
-  z-index: 0;
-}
-
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, rgba(13, 64, 117, 0.22) 0%, rgba(13, 64, 117, 0.14) 55%, rgba(13, 64, 117, 0.32) 100%);
-  pointer-events: none;
-  z-index: 1;
 }
 
 .hero-grid {
@@ -255,7 +252,7 @@ nav.primary-nav a:focus-visible {
   grid-template-columns: 1fr 0.85fr;
   align-items: center;
   gap: 35px;
-  padding: 55px 0;
+  padding: 48px 0;
   z-index: 2;
 }
 
@@ -263,15 +260,14 @@ nav.primary-nav a:focus-visible {
   font-size: clamp(34px, 5vw, 54px);
   line-height: 1.2;
   margin: 8px 0 15px;
-  text-shadow: 0 2px 14px rgba(8, 30, 56, 0.55), 0 1px 4px rgba(8, 30, 56, 0.4);
+  text-shadow: 0 2px 10px rgba(10, 35, 65, 0.35);
 }
 
 .hero p {
   font-size: 18px;
-  color: #ffffff;
+  color: #f7fbff;
   max-width: 620px;
-  text-shadow: 0 1px 10px rgba(8, 30, 56, 0.6), 0 1px 3px rgba(8, 30, 56, 0.4);
-  font-weight: 500;
+  text-shadow: 0 1px 6px rgba(10, 35, 65, 0.35);
 }
 
 .hero-actions {
@@ -279,7 +275,7 @@ nav.primary-nav a:focus-visible {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 6px;
 }
 
 .hero-actions .btn {
@@ -295,15 +291,14 @@ nav.primary-nav a:focus-visible {
   width: min(100%, 420px);
   max-height: 330px;
   object-fit: contain;
-  filter: drop-shadow(0 6px 18px rgba(8, 30, 56, 0.35));
+  filter: drop-shadow(0 6px 15px rgba(10, 35, 65, 0.25));
 }
 
 .kicker {
-  color: #fff4ca;
+  color: #fff3c4;
   font-weight: bold;
-  font-size: 14.5px;
-  text-shadow: 0 1px 6px rgba(8, 30, 56, 0.5);
-  letter-spacing: 0.5px;
+  font-size: 14px;
+  text-shadow: 0 1px 5px rgba(10, 35, 65, 0.3);
 }
 
 .heading .kicker {
