@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#45135c">
+<meta name="theme-color" content="#145ca4">
 
 <meta name="description" content="מוסדות זוהר התורה בית שאן – מוסדות תורה וחסד, כולל אברכים, כולל גמלאים, גמ״ח וסיוע לנזקקים. עוזי נרקיס 19, בית שאן.">
 
@@ -95,6 +95,8 @@
 
 <main id="main-content" tabindex="-1">
   <section class="hero" id="home" aria-labelledby="hero-heading">
+    <canvas id="heroSkyCanvas" class="hero-sky-canvas" aria-hidden="true"></canvas>
+    <div class="hero-overlay" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div>
         <div class="kicker">תורה · חסד · קהילה</div>
@@ -400,6 +402,117 @@
       toggleBtn.focus();
     }
   });
+})();
+
+(function () {
+  var hero = document.querySelector('.hero');
+  var cv = document.getElementById('heroSkyCanvas');
+  if (!hero || !cv) return;
+
+  var ctx = cv.getContext('2d');
+  var W = 0, H = 0, dpr = 1;
+  var clouds = [];
+  var wind = 0.85;
+  var cloudCount = 9;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+
+  function makeCloud(x, y) {
+    var w = rnd(160, 340), h = w * rnd(0.35, 0.5);
+    var pad = 40, off = document.createElement('canvas');
+    off.width = Math.ceil(w + pad * 2);
+    off.height = Math.ceil(h + pad * 2);
+    var c = off.getContext('2d');
+    var puffs = Math.round(rnd(7, 12));
+
+    for (var i = 0; i < puffs; i++) {
+      var t = i / (puffs - 1);
+      var px = pad + t * w;
+      var bulge = Math.sin(t * Math.PI);
+      var r = rnd(0.28, 0.5) * h * (0.6 + bulge * 0.9);
+      var py = pad + h * 0.65 - bulge * h * rnd(0.15, 0.4);
+      var g = c.createRadialGradient(px, py, 0, px, py, r);
+      g.addColorStop(0, 'rgba(255,255,255,0.95)');
+      g.addColorStop(0.6, 'rgba(255,255,255,0.55)');
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      c.fillStyle = g;
+      c.beginPath();
+      c.arc(px, py, r, 0, Math.PI * 2);
+      c.fill();
+    }
+
+    var s = c.createLinearGradient(0, pad, 0, pad + h);
+    s.addColorStop(0.5, 'rgba(200,220,240,0)');
+    s.addColorStop(1, 'rgba(190,212,236,0.35)');
+    c.globalCompositeOperation = 'source-atop';
+    c.fillStyle = s;
+    c.fillRect(0, 0, off.width, off.height);
+
+    var depth = rnd(0.4, 1);
+    return { img: off, x: x, y: y, depth: depth, scale: 0.5 + depth * 0.7, alpha: 0.55 + depth * 0.45 };
+  }
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = hero.clientWidth;
+    H = hero.clientHeight;
+    cv.width = Math.max(1, Math.floor(W * dpr));
+    cv.height = Math.max(1, Math.floor(H * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function fillClouds() {
+    clouds = [];
+    for (var i = 0; i < cloudCount; i++) {
+      clouds.push(makeCloud(rnd(-200, W), rnd(H * 0.03, H * 0.55)));
+    }
+  }
+
+  resize();
+  fillClouds();
+
+  if (window.ResizeObserver) {
+    new ResizeObserver(resize).observe(hero);
+  } else {
+    window.addEventListener('resize', resize);
+  }
+
+  var last = performance.now();
+  function frame(now) {
+    var dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#4aa3e8');
+    g.addColorStop(0.6, '#8ccdf3');
+    g.addColorStop(1, '#d4effc');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    var sg = ctx.createRadialGradient(W * 0.8, H * 0.12, 0, W * 0.8, H * 0.12, Math.max(W, H) * 0.5);
+    sg.addColorStop(0, 'rgba(255,255,240,0.55)');
+    sg.addColorStop(1, 'rgba(255,255,240,0)');
+    ctx.fillStyle = sg;
+    ctx.fillRect(0, 0, W, H);
+
+    var speed = reduce ? 0 : wind * 18;
+    clouds.sort(function (a, b) { return a.depth - b.depth; });
+    for (var i = 0; i < clouds.length; i++) {
+      var c = clouds[i];
+      c.x += speed * c.depth * dt;
+      var cw = c.img.width * c.scale;
+      if (c.x > W + 40) {
+        c.x = -cw - 40;
+        c.y = rnd(H * 0.03, H * 0.55);
+      }
+      ctx.globalAlpha = c.alpha;
+      ctx.drawImage(c.img, c.x, c.y, cw, c.img.height * c.scale);
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>
