@@ -226,9 +226,9 @@ nav.primary-nav a:focus-visible {
 /* רקע שמיים ועננים טבעיים ב-Hero */
 .hero {
   position: relative;
-  background: 
+  background:
     linear-gradient(to bottom, rgba(13, 64, 117, 0.35) 0%, rgba(13, 64, 117, 0.25) 50%, rgba(20, 92, 164, 0.45) 100%),
-    url("REF4C25005.jpg") center center / cover no-repeat,
+    url("REF4C25005.png") center center / cover no-repeat,
     linear-gradient(135deg, #135da6 0%, #2985dd 100%);
   color: #ffffff;
 }
